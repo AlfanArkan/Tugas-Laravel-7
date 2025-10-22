@@ -1,31 +1,15 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\GenreController;
-use App\Http\Controllers\AuthorController;
+use App\Http\Controllers\TransaksiController;
 
-Route::get('/', function () {
-    return response()->json([
-        'message' => 'Welcome to Laravel API with Middleware Access Control',
-        'version' => app()->version(),
-    ]);
+Route::middleware('isAdmin')->group(function () {
+    Route::get('/transaksi', [TransaksiController::class, 'index']);
+    Route::delete('/transaksi/{id}', [TransaksiController::class, 'destroy']);
 });
 
-// Public routes (Read All + Show)
-Route::get('/genres', [GenreController::class, 'index']);
-Route::get('/genres/{id}', [GenreController::class, 'show']);
-Route::get('/authors', [AuthorController::class, 'index']);
-Route::get('/authors/{id}', [AuthorController::class, 'show']);
-
-// Protected routes (Create, Update, Destroy)
-Route::middleware('isAdmin')->group(function () {
-    // Genre
-    Route::post('/genres', [GenreController::class, 'store']);
-    Route::put('/genres/{id}', [GenreController::class, 'update']);
-    Route::delete('/genres/{id}', [GenreController::class, 'destroy']);
-
-    // Author
-    Route::post('/authors', [AuthorController::class, 'store']);
-    Route::put('/authors/{id}', [AuthorController::class, 'update']);
-    Route::delete('/authors/{id}', [AuthorController::class, 'destroy']);
+Route::middleware('isCustomer')->group(function () {
+    Route::post('/transaksi', [TransaksiController::class, 'store']);
+    Route::put('/transaksi/{id}', [TransaksiController::class, 'update']);
+    Route::get('/transaksi/{id}', [TransaksiController::class, 'show']);
 });

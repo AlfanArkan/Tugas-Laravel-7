@@ -10,8 +10,7 @@ class IsAdmin
 {
     public function handle(Request $request, Closure $next): Response
     {
-        // simulasi admin: kirim header Authorization: admin di Postman
-        if ($request->header('Authorization') !== 'admin') {
+        if ($request->header('X-Role') !== 'admin') {
             return response()->json(['message' => 'Unauthorized - Admin only'], 403);
         }
 
